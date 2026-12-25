@@ -1,0 +1,252 @@
+:root {
+    --paper: #f6f8f7;
+    --ink: #0f272c;
+    --sea: #0b5d78;
+    --warm: #b23a1c;
+    --mute: #52666a;
+    --rule: #bccac7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 1rem/1.55 system-ui, sans-serif;
+}
+
+header,
+main,
+footer {
+    max-width: 70rem;
+    margin: auto;
+    padding: 1rem clamp(1rem, 4vw, 2.5rem);
+}
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 2rem;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--ink);
+}
+
+.brand,
+h1,
+h2,
+h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    line-height: 1.15;
+}
+
+.brand {
+    font-size: 1.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--ink);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+}
+
+a {
+    color: var(--sea);
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 0.3rem 0;
+}
+
+nav a[aria-current] {
+    border-bottom: 3px solid var(--warm);
+}
+
+h1 {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 400;
+    margin: 1.5rem 0 0.5rem;
+    max-width: 18ch;
+}
+
+h2 {
+    font-size: 1.6rem;
+    margin: 0 0 0.4rem;
+}
+
+.lead {
+    max-width: 62ch;
+    font-size: 1.15rem;
+}
+
+section {
+    border-top: 1px solid var(--ink);
+    padding: 1rem 0;
+    margin-top: 2rem;
+}
+
+.cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 0 2.5rem;
+}
+
+.stripes {
+    display: flex;
+    height: 6rem;
+    margin: 1.5rem 0 0;
+}
+
+.stripes svg {
+    width: 100%;
+    height: 100%;
+}
+
+#map {
+    height: clamp(18rem, 55vh, 30rem);
+    border: 1px solid var(--rule);
+}
+
+.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart text {
+    font-size: 12px;
+    fill: var(--mute);
+}
+
+.meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0 1rem;
+    font-size: 0.85rem;
+    color: var(--mute);
+    margin: 0.6rem 0;
+}
+
+.meta dd {
+    margin: 0;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1.5px solid;
+    padding: 0 0.5rem;
+    color: var(--sea);
+}
+
+.forecast,
+.demo {
+    color: var(--warm);
+    border-style: dashed;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: end;
+    margin: 1rem 0;
+}
+
+label {
+    display: grid;
+    font-size: 0.85rem;
+    gap: 0.2rem;
+}
+
+input,
+select,
+button {
+    font: inherit;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--ink);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 2px;
+    max-width: 100%;
+}
+
+button {
+    background: var(--ink);
+    color: #fff;
+    cursor: pointer;
+}
+
+button.plain {
+    background: transparent;
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--warm);
+    outline-offset: 2px;
+}
+
+ul.list {
+    list-style: none;
+    padding: 0;
+}
+
+ul.list li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0;
+}
+
+table {
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+td,
+th {
+    padding: 0.2rem 0.8rem;
+    text-align: right;
+    border-bottom: 1px solid var(--rule);
+}
+
+.scroll {
+    max-height: 15rem;
+    overflow: auto;
+}
+
+.error {
+    color: var(--warm);
+    font-weight: 600;
+}
+
+.skip {
+    position: absolute;
+    left: -999px;
+}
+
+.skip:focus {
+    left: 1rem;
+    top: 1rem;
+    background: #fff;
+}
+
+footer {
+    border-top: 1px solid var(--rule);
+    color: var(--mute);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+}
